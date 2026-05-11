@@ -1,0 +1,331 @@
+
+<div style="padding:1rem 0">
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem">
+    <div style="font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">Passo 1 — Baixar o arquivo</div>
+    <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:12px">Clique no botão abaixo para salvar o arquivo no seu computador</div>
+    <button onclick="baixar()" id="btn" style="width:100%;padding:13px;font-size:14px;font-weight:500;border-radius:8px;border:none;background:#1D9E75;color:#fff;cursor:pointer">⬇️ Baixar gastos-familia.html</button>
+    <div id="status" style="font-size:12px;margin-top:8px;color:var(--color-text-tertiary);text-align:center"></div>
+  </div>
+
+  <div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1rem">
+    <div style="font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:12px">Passo 2 — Enviar para o GitHub</div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div style="width:22px;height:22px;border-radius:50%;background:#1D9E75;color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+        <div style="font-size:13px;color:var(--color-text-secondary)">No repositório <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;font-size:12px">gastos-familia</code>, clique em <strong>Add file → Upload files</strong></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div style="width:22px;height:22px;border-radius:50%;background:#1D9E75;color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+        <div style="font-size:13px;color:var(--color-text-secondary)">Arraste o arquivo <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;font-size:12px">gastos-familia.html</code> para a área indicada</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div style="width:22px;height:22px;border-radius:50%;background:#1D9E75;color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+        <div style="font-size:13px;color:var(--color-text-secondary)">Clique em <strong>Commit changes</strong></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div style="width:22px;height:22px;border-radius:50%;background:#1D9E75;color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
+        <div style="font-size:13px;color:var(--color-text-secondary)">Vá em <strong>Settings → Pages → Branch: main → Save</strong></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <div style="width:22px;height:22px;border-radius:50%;background:#1D9E75;color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0">5</div>
+        <div style="font-size:13px;color:var(--color-text-secondary)">Aguarde 1 minuto e acesse <code style="background:var(--color-background-secondary);padding:1px 5px;border-radius:4px;font-size:12px">seu-usuario.github.io/gastos-familia</code></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem;font-size:13px;color:var(--color-text-secondary)">
+    💡 A diferença agora: em vez de <strong>Create new file</strong> (que precisava colar o código), use <strong>Upload files</strong> que aceita o arquivo direto!
+  </div>
+</div>
+
+<script>
+function baixar() {
+  const btn = document.getElementById('btn');
+  const status = document.getElementById('status');
+  btn.textContent = '⏳ Preparando...';
+  btn.disabled = true;
+
+  fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 100,
+      messages: [{ role: 'user', content: 'responda só: ok' }]
+    })
+  }).catch(() => {});
+
+  // Gera o HTML do app diretamente aqui como string e faz download
+  const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gastos da Família</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>
+<style>
+:root{--green:#1D9E75;--green-light:#E1F5EE;--green-dark:#0F6E56;--red:#E24B4A;--red-light:#FCEBEB;--amber:#EF9F27;--amber-light:#FAEEDA;--blue-light:#E6F1FB;--blue:#185FA5;--bg:#F7F6F3;--card:#FFFFFF;--border:rgba(0,0,0,0.08);--border-med:rgba(0,0,0,0.14);--text:#1a1a1a;--text-2:#555;--text-3:#999;--radius:14px;--radius-sm:8px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.app{max-width:430px;margin:0 auto;padding:0 0 80px}
+.screen{display:none}.screen.active{display:block}
+.header{padding:24px 20px 0;display:flex;align-items:center;justify-content:space-between}
+.header h1{font-size:20px;font-weight:600}
+.header-sub{font-size:12px;color:var(--text-3);margin-top:2px}
+.icon-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--border-med);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--text-2)}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:16px}
+.section{padding:16px 20px 0}
+.av-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:16px 20px 0}
+.av-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:border-color .15s,transform .1s}
+.av-card:active{transform:scale(0.97)}
+.av-circle{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+.av-name{font-size:14px;font-weight:500}
+.av-total{font-size:11px;color:var(--text-3)}
+.btn{width:100%;padding:14px;font-size:15px;font-weight:500;border-radius:var(--radius-sm);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity .15s,transform .1s}
+.btn:active{transform:scale(0.98)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-outline{background:transparent;border:1px solid var(--border-med);color:var(--text-2)}
+.btn-sm{width:auto;padding:8px 14px;font-size:13px}
+.input-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-top:10px}
+.input-wrap label{font-size:12px;color:var(--text-3);display:block;margin-bottom:6px;font-weight:500;letter-spacing:.3px;text-transform:uppercase}
+.input-wrap textarea{width:100%;font-size:16px;font-family:'DM Sans',sans-serif;border:none;background:transparent;color:var(--text);resize:none;outline:none;line-height:1.5}
+input[type=text],input[type=number],input[type=password]{font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--border-med);background:var(--card);color:var(--text);outline:none;width:100%}
+input:focus{border-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;padding:5px 11px;border-radius:20px;border:1px solid var(--border-med);background:var(--bg);color:var(--text-2);cursor:pointer}
+.chip:active{background:var(--green-light);border-color:var(--green);color:var(--green-dark)}
+.alert{border-radius:var(--radius-sm);padding:10px 14px;font-size:13px;margin-bottom:10px;display:flex;align-items:flex-start;gap:8px}
+.alert-red{background:var(--red-light);color:#7f1d1d;border:1px solid rgba(226,75,74,.2)}
+.alert-amber{background:var(--amber-light);color:#7c3a00;border:1px solid rgba(239,159,39,.25)}
+.alert-green{background:var(--green-light);color:var(--green-dark);border:1px solid rgba(29,158,117,.2)}
+.alert-blue{background:var(--blue-light);color:#0c447c;border:1px solid rgba(24,95,165,.2)}
+.analyzing{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-3);padding:10px 0}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--text-3);animation:pulse 1s ease-in-out infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.feed{display:flex;flex-direction:column;gap:8px;padding:12px 20px 0}
+.fi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;display:flex;gap:10px}
+.fav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
+.fb{flex:1;min-width:0}
+.ft{display:flex;justify-content:space-between;align-items:center}
+.fn{font-size:13px;font-weight:500}
+.fv{font-size:15px;font-weight:600}
+.fd{font-size:12px;color:var(--text-2);margin:2px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fbadges{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500}
+.b-blue{background:var(--blue-light);color:var(--blue)}
+.b-green{background:var(--green-light);color:var(--green-dark)}
+.b-red{background:var(--red-light);color:#991b1b}
+.b-amber{background:var(--amber-light);color:#7c3a00}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:16px 20px 0}
+.metric{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.metric-label{font-size:11px;color:var(--text-3);font-weight:500;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}
+.metric-value{font-size:20px;font-weight:600}
+.prog{height:6px;background:var(--bg);border-radius:3px;overflow:hidden;margin:5px 0 3px}
+.prog-fill{height:100%;border-radius:3px;transition:width .4s}
+.plan-group{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:8px}
+.plan-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg);font-size:13px;font-weight:500}
+.plan-row{display:flex;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--border);font-size:13px}
+.member-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.color-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cdot{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+.cdot.sel{border-color:#1a1a1a}
+.orc-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:10px}
+.orc-row input{width:90px;text-align:right}
+.key-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:16px 20px 0}
+.key-box p{font-size:13px;color:var(--text-2);margin-bottom:10px;line-height:1.5}
+.key-box a{color:var(--green)}
+.key-wrap{display:flex;gap:8px}
+.key-wrap input{flex:1;font-family:'DM Mono',monospace;font-size:12px}
+.empty{text-align:center;padding:40px 20px;color:var(--text-3);font-size:14px}
+.drop-zone{border:2px dashed var(--border-med);border-radius:var(--radius);padding:32px 20px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg)}
+.drop-zone:hover{border-color:var(--green);background:var(--green-light)}
+.drop-zone input{display:none}
+.drop-icon{font-size:40px;margin-bottom:8px}
+.drop-title{font-size:15px;font-weight:500;margin-bottom:4px}
+.drop-sub{font-size:12px;color:var(--text-3)}
+.conferencia-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:8px}
+.conf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.conf-desc{font-size:13px;font-weight:500;flex:1}
+.conf-val{font-size:14px;font-weight:600;white-space:nowrap}
+.conf-meta{font-size:11px;color:var(--text-3);margin:3px 0 6px}
+.conf-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.conf-btn{font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid var(--border-med);background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--text-2)}
+.conf-btn.ok{background:var(--green-light);border-color:var(--green);color:var(--green-dark)}
+.conf-btn.ign{background:#F1EFE8;border-color:#B4B2A9;color:#5F5E5A}
+.status-ok{opacity:.5}
+.tab-btns{padding:12px 20px 0;display:flex;gap:6px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="app">
+<div id="s-home" class="screen active">
+  <div class="header" style="padding-top:28px">
+    <div><h1>💰 Gastos da família</h1><div class="header-sub" id="mes-label"></div></div>
+    <button class="icon-btn" onclick="go('s-config')">⚙️</button>
+  </div>
+  <div id="alertas-home" style="padding:0 20px;margin-top:12px"></div>
+  <div class="av-grid" id="avatar-grid"></div>
+  <div style="padding:12px 20px 0;display:flex;flex-direction:column;gap:8px">
+    <button class="btn btn-outline" onclick="go('s-painel')">📊 Ver painel</button>
+    <button class="btn btn-outline" onclick="go('s-extrato')" style="border-color:var(--blue);color:var(--blue)">🏦 Importar extrato / cartão</button>
+  </div>
+  <div id="no-key-warn" style="display:none" class="section">
+    <div class="alert alert-amber" style="margin-top:10px">⚙️ Configure sua chave da API nas configurações para a IA funcionar.</div>
+  </div>
+</div>
+<div id="s-register" class="screen">
+  <div class="header">
+    <div><h1 id="reg-title">Registrar gasto</h1><div class="header-sub">Escreva como se fosse um zap</div></div>
+    <button class="icon-btn" onclick="go('s-home')">←</button>
+  </div>
+  <div style="padding:0 20px">
+    <div class="input-wrap" style="margin-top:16px">
+      <label>Qual foi o gasto?</label>
+      <textarea id="msg-input" rows="3" placeholder="ex: almocei por 35 reais no bandejão..."></textarea>
+    </div>
+    <div class="chips">
+      <span class="chip" onclick="fillHint('mercado 230 reais')">mercado 230</span>
+      <span class="chip" onclick="fillHint('uber 15 reais')">uber 15</span>
+      <span class="chip" onclick="fillHint('farmácia 48,90')">farmácia 48,90</span>
+      <span class="chip" onclick="fillHint('almoço 32 reais')">almoço 32</span>
+      <span class="chip" onclick="fillHint('conta de luz 180')">luz 180</span>
+    </div>
+    <div id="analyzing-box" style="display:none;padding-top:8px">
+      <div class="analyzing"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span id="at">Classificando...</span></div>
+    </div>
+    <div id="alert-estouro" style="margin-top:8px"></div>
+    <div id="ok-box" style="margin-top:8px"></div>
+    <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+      <button class="btn btn-green" id="send-btn" onclick="registrar()">✉️ Enviar gasto</button>
+      <button class="btn btn-outline" onclick="go('s-home')">Voltar</button>
+    </div>
+  </div>
+</div>
+<div id="s-extrato" class="screen">
+  <div class="header">
+    <div><h1>🏦 Importar extrato</h1><div class="header-sub">Santander · XP · PDF</div></div>
+    <button class="icon-btn" onclick="go('s-home')">←</button>
+  </div>
+  <div style="padding:16px 20px 0">
+    <div class="alert alert-blue">A IA lê o extrato, identifica as transações e cruza com os gastos já registrados.</div>
+    <div class="drop-zone" onclick="document.getElementById('pdf-input').click()">
+      <input type="file" id="pdf-input" accept=".pdf" onchange="handlePDF(this)">
+      <div class="drop-icon">📄</div>
+      <div class="drop-title">Toque para selecionar o PDF</div>
+      <div class="drop-sub">Santander · XP · cartão ou conta corrente</div>
+    </div>
+    <div id="pdf-analyzing" style="display:none;margin-top:12px">
+      <div class="analyzing"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span id="pdf-at">Lendo o PDF...</span></div>
+    </div>
+    <div id="conferencia-resultado" style="margin-top:12px"></div>
+  </div>
+</div>
+<div id="s-painel" class="screen">
+  <div class="header"><h1>📊 Painel</h1><button class="icon-btn" onclick="go('s-home')">+</button></div>
+  <div class="metrics" id="metrics2"></div>
+  <div id="alertas-painel" style="padding:10px 20px 0"></div>
+  <div class="tab-btns" id="tab-btns"></div>
+  <div id="tab-content"></div>
+  <div style="height:30px"></div>
+</div>
+<div id="s-config" class="screen">
+  <div class="header"><h1>⚙️ Configurações</h1><button class="icon-btn" onclick="go('s-home')">←</button></div>
+  <div class="section" style="margin-top:8px">
+    <div style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px">Chave da API Anthropic</div>
+    <div class="key-box">
+      <p>A IA precisa de uma chave para funcionar.<br>Crie grátis em <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com</a></p>
+      <div class="key-wrap">
+        <input type="password" id="api-key-input" placeholder="sk-ant-..." />
+        <button class="btn btn-green btn-sm" onclick="saveKey()">Salvar</button>
+      </div>
+      <div id="key-status" style="font-size:12px;margin-top:6px;color:var(--text-3)"></div>
+    </div>
+  </div>
+  <div class="section" style="margin-top:20px">
+    <div style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px">Membros da família</div>
+    <div class="card">
+      <div id="members-list"></div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;font-weight:500">Adicionar membro</div>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input type="text" id="new-name" placeholder="Nome" maxlength="12" style="flex:1" />
+          <button class="btn btn-green btn-sm" onclick="addMember()">+ Adicionar</button>
+        </div>
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">Cor</div>
+        <div class="color-opts" id="color-opts"></div>
+      </div>
+    </div>
+  </div>
+  <div class="section" style="margin-top:20px">
+    <div style="font-size:13px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px">Orçamentos mensais (R$)</div>
+    <div class="card" id="orc-config"></div>
+  </div>
+  <div style="padding:16px 20px;display:flex;flex-direction:column;gap:8px">
+    <button class="btn btn-green" onclick="saveConfig()">💾 Salvar configurações</button>
+    <button class="btn btn-outline" onclick="go('s-home')">Cancelar</button>
+  </div>
+</div>
+</div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const CATS=['Alimentação','Transporte','Saúde','Educação','Moradia','Lazer','Vestuário','Outros'];
+const CAT_COLORS={'Alimentação':'#1D9E75','Transporte':'#378ADD','Saúde':'#D4537E','Educação':'#7F77DD','Moradia':'#BA7517','Lazer':'#D85A30','Vestuário':'#5DCAA5','Outros':'#888780'};
+const PALETTE=[{bg:'#E6F1FB',color:'#185FA5'},{bg:'#FBEAF0',color:'#993556'},{bg:'#EAF3DE',color:'#3B6D11'},{bg:'#FAEEDA',color:'#854F0B'},{bg:'#EEEDFE',color:'#534AB7'},{bg:'#E1F5EE',color:'#0F6E56'},{bg:'#FAECE7',color:'#993C1D'},{bg:'#F1EFE8',color:'#5F5E5A'}];
+let state={members:[{name:'Pai',bg:'#E6F1FB',color:'#185FA5'},{name:'Mãe',bg:'#FBEAF0',color:'#993556'},{name:'Filho',bg:'#EAF3DE',color:'#3B6D11'},{name:'Filha',bg:'#FAEEDA',color:'#854F0B'}],orcamentos:{'Alimentação':800,'Transporte':300,'Saúde':200,'Educação':150,'Moradia':1500,'Lazer':200,'Vestuário':100,'Outros':100},expenses:[]};
+let selMember=null,selPalIdx=0,apiKey='',activeTab='extrato';
+function load(){try{const s=localStorage.getItem('fam_v5');if(s)state=JSON.parse(s);apiKey=localStorage.getItem('fam_apikey')||'';}catch(e){}}
+function save(){try{localStorage.setItem('fam_v5',JSON.stringify(state));}catch(e){}}
+function saveKey(){const v=document.getElementById('api-key-input').value.trim();if(!v)return;apiKey=v;localStorage.setItem('fam_apikey',v);document.getElementById('key-status').textContent='✅ Chave salva!';document.getElementById('key-status').style.color='var(--green)';}
+function fmt(v){return'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function mesAtual(){const d=new Date();return d.getMonth()+1+'/'+d.getFullYear()}
+function expMes(){return state.expenses.filter(e=>e.mes===mesAtual())}
+function getTotCat(cat){return expMes().filter(e=>e.categoria===cat).reduce((s,e)=>s+e.valor,0)}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='s-home')renderHome();if(id==='s-painel'){renderPainel();renderTab('extrato');}if(id==='s-config')renderConfig();window.scrollTo(0,0);}
+function getAlertas(){return CATS.filter(cat=>{const o=state.orcamentos[cat]||0;return o>0&&getTotCat(cat)>o;})}
+function renderAlertas(id){document.getElementById(id).innerHTML=getAlertas().map(cat=>{const g=getTotCat(cat),o=state.orcamentos[cat];return'<div class="alert alert-red" style="margin-bottom:6px">⚠️ <strong>'+cat+'</strong> estourou! '+fmt(g)+' de '+fmt(o)+'</div>';}).join('');}
+function renderHome(){const d=new Date();document.getElementById('mes-label').textContent=d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});renderAlertas('alertas-home');document.getElementById('no-key-warn').style.display=!apiKey?'block':'none';document.getElementById('avatar-grid').innerHTML=state.members.map(m=>{const tot=expMes().filter(e=>e.member===m.name).reduce((s,e)=>s+e.valor,0);const init=m.name.substring(0,2).toUpperCase();return'<div class="av-card" onclick="selectMember(\''+m.name+'\')"><div class="av-circle" style="background:'+m.bg+';color:'+m.color+'">'+init+'</div><div class="av-name">'+m.name+'</div><div class="av-total">'+(tot>0?fmt(tot):'sem gastos')+'</div></div>';}).join('');}
+function selectMember(name){selMember=name;document.getElementById('reg-title').textContent='Olá, '+name+'! 👋';document.getElementById('msg-input').value='';document.getElementById('ok-box').innerHTML='';document.getElementById('alert-estouro').innerHTML='';document.getElementById('analyzing-box').style.display='none';document.getElementById('send-btn').disabled=false;go('s-register');}
+function fillHint(t){document.getElementById('msg-input').value=t;document.getElementById('msg-input').focus();}
+async function registrar(){const msg=document.getElementById('msg-input').value.trim();if(!msg||!selMember)return;if(!apiKey){document.getElementById('alert-estouro').innerHTML='<div class="alert alert-amber">⚙️ Configure a chave da API nas configurações.</div>';return;}const btn=document.getElementById('send-btn');btn.disabled=true;document.getElementById('ok-box').innerHTML='';document.getElementById('alert-estouro').innerHTML='';document.getElementById('analyzing-box').style.display='block';try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:200,messages:[{role:'user',content:'Analise o gasto e responda APENAS com JSON válido sem markdown:\\n{"descricao":"máx 35 chars","valor":0.00,"categoria":"'+CATS.join('|')+'","subcategoria":"ex: Restaurante"}\\nMensagem: "'+msg+'"\\nSe não houver valor use 0.'}]})});const data=await r.json();if(data.error)throw new Error(data.error.message);const p=JSON.parse(data.content.map(i=>i.text||'').join('').replace(/\`\`\`json|\`\`\`/g,'').trim());const exp={id:Date.now(),member:selMember,msg,descricao:p.descricao||msg,valor:parseFloat(p.valor)||0,categoria:p.categoria||'Outros',subcategoria:p.subcategoria||'',data:new Date().toLocaleDateString('pt-BR'),hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),mes:mesAtual()};state.expenses.unshift(exp);save();document.getElementById('analyzing-box').style.display='none';const orc=state.orcamentos[exp.categoria]||0,totC=getTotCat(exp.categoria);if(orc>0&&totC>orc)document.getElementById('alert-estouro').innerHTML='<div class="alert alert-red">⚠️ <strong>'+exp.categoria+'</strong> estourou! '+fmt(totC)+' de '+fmt(orc)+'</div>';else if(orc>0&&totC>orc*0.8)document.getElementById('alert-estouro').innerHTML='<div class="alert alert-amber">⚡ '+exp.categoria+': '+Math.round(totC/orc*100)+'% usado</div>';document.getElementById('ok-box').innerHTML='<div class="alert alert-green"><div><div style="font-weight:600;margin-bottom:4px">✅ Registrado!</div><div style="font-size:13px">'+exp.descricao+' — <strong>'+fmt(exp.valor)+'</strong></div><div style="font-size:12px;opacity:.8">'+exp.categoria+(exp.subcategoria?' · '+exp.subcategoria:'')+'</div></div></div>';document.getElementById('msg-input').value='';btn.disabled=false;renderHome();}catch(e){document.getElementById('analyzing-box').style.display='none';document.getElementById('alert-estouro').innerHTML='<div class="alert alert-red">❌ Erro: '+(e.message||'Verifique a chave')+'</div>';btn.disabled=false;}}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&document.getElementById('s-register').classList.contains('active')){e.preventDefault();registrar();}});
+function handlePDF(input){if(input.files[0])processPDF(input.files[0]);}
+async function processPDF(file){if(!apiKey){document.getElementById('conferencia-resultado').innerHTML='<div class="alert alert-amber">⚙️ Configure a chave da API primeiro.</div>';return;}document.getElementById('pdf-analyzing').style.display='block';document.getElementById('pdf-at').textContent='Lendo o PDF...';document.getElementById('conferencia-resultado').innerHTML='';try{const ab=await file.arrayBuffer();const pdf=await pdfjsLib.getDocument({data:ab}).promise;let txt='';document.getElementById('pdf-at').textContent='Extraindo texto ('+pdf.numPages+' págs)...';for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const ct=await pg.getTextContent();txt+=ct.items.map(x=>x.str).join(' ')+'\n';}document.getElementById('pdf-at').textContent='IA analisando...';const gr=expMes().map(e=>e.data+' - '+e.descricao+' - '+fmt(e.valor)).join('\n')||'Nenhum gasto registrado';const prompt='Você é especialista em extratos bancários brasileiros (Santander/XP). Analise o extrato abaixo.\n\nEXTRATO:\n'+txt.substring(0,8000)+'\n\nGASTOS JÁ REGISTRADOS:\n'+gr+'\n\nResponda APENAS JSON sem markdown:\n{"resumo":"texto curto","total_extrato":0.00,"transacoes":[{"data":"dd/mm","descricao":"desc","valor":0.00,"categoria":"Alimentação|Transporte|Saúde|Educação|Moradia|Lazer|Vestuário|Outros","ja_registrado":false,"observacao":""}]}';const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:4000,messages:[{role:'user',content:prompt}]})});const data=await r.json();if(data.error)throw new Error(data.error.message);const res=JSON.parse(data.content.map(i=>i.text||'').join('').replace(/\`\`\`json|\`\`\`/g,'').trim());document.getElementById('pdf-analyzing').style.display='none';renderConferencia(res);}catch(e){document.getElementById('pdf-analyzing').style.display='none';document.getElementById('conferencia-resultado').innerHTML='<div class="alert alert-red">❌ Erro: '+e.message+'</div>';}}
+function renderConferencia(r){const nr=r.transacoes.filter(t=>!t.ja_registrado),ok=r.transacoes.filter(t=>t.ja_registrado);let h='<div class="card" style="margin-bottom:12px"><div style="font-size:14px;font-weight:600;margin-bottom:8px">📋 '+r.resumo+'</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"><div style="background:var(--bg);border-radius:8px;padding:10px"><div style="font-size:11px;color:var(--text-3);margin-bottom:2px">TOTAL EXTRATO</div><div style="font-size:16px;font-weight:600">'+fmt(r.total_extrato)+'</div></div><div style="background:var(--red-light);border-radius:8px;padding:10px"><div style="font-size:11px;color:#991b1b;margin-bottom:2px">NÃO REGISTRADOS</div><div style="font-size:16px;font-weight:600;color:#991b1b">'+nr.length+'</div></div></div></div>';if(nr.length){h+='<div style="font-size:13px;font-weight:600;margin-bottom:8px">⚠️ Faltam registrar ('+nr.length+')</div>';h+=nr.map((t,i)=>'<div class="conferencia-item" id="conf-'+i+'"><div class="conf-top"><div class="conf-desc">'+t.descricao+'</div><div class="conf-val">'+fmt(t.valor)+'</div></div><div class="conf-meta">'+(t.data||'')+' · <span class="badge b-blue">'+t.categoria+'</span></div><div class="conf-actions"><button class="conf-btn ok" onclick="regExtrato('+i+',\''+t.descricao.replace(/'/g,"\\'")+'\',' +t.valor+',\''+t.categoria+'\',\''+(t.data||'')+'\')">✅ Registrar</button><button class="conf-btn ign" onclick="ignItem('+i+')">Ignorar</button></div></div>').join('');}if(ok.length){h+='<div style="font-size:13px;font-weight:600;margin:12px 0 8px">✅ Já registrados ('+ok.length+')</div>';h+=ok.map(t=>'<div class="conferencia-item status-ok"><div class="conf-top"><div class="conf-desc">'+t.descricao+'</div><div class="conf-val">'+fmt(t.valor)+'</div></div><div class="conf-meta">'+(t.data||'')+' · <span class="badge b-green">'+t.categoria+'</span></div></div>').join('');}document.getElementById('conferencia-resultado').innerHTML=h;}
+function regExtrato(idx,desc,val,cat,dt){const exp={id:Date.now(),member:'Extrato',msg:desc,descricao:desc,valor:val,categoria:cat,subcategoria:'',data:dt||new Date().toLocaleDateString('pt-BR'),hora:'--:--',mes:mesAtual(),fonte:'extrato'};state.expenses.unshift(exp);save();const el=document.getElementById('conf-'+idx);if(el){el.innerHTML='<div class="conf-top"><div class="conf-desc">'+desc+'</div><div class="conf-val">'+fmt(val)+'</div></div><div class="conf-meta"><span class="badge b-green">✅ Registrado!</span></div>';el.classList.add('status-ok');}renderHome();}
+function ignItem(idx){const el=document.getElementById('conf-'+idx);if(el)el.style.display='none';}
+function renderPainel(){const exps=expMes();const total=exps.reduce((s,e)=>s+e.valor,0);const hoje=exps.filter(e=>e.data===new Date().toLocaleDateString('pt-BR')).reduce((s,e)=>s+e.valor,0);document.getElementById('metrics2').innerHTML='<div class="metric"><div class="metric-label">Total do mês</div><div class="metric-value">'+fmt(total)+'</div></div><div class="metric"><div class="metric-label">Hoje</div><div class="metric-value">'+fmt(hoje)+'</div></div>';renderAlertas('alertas-painel');const tabs=[{id:'extrato',label:'📋 Extrato'},{id:'orcamento',label:'🎯 Orçamento'},{id:'plano',label:'📂 Plano'},{id:'relatorio',label:'📄 Relatório'}];document.getElementById('tab-btns').innerHTML=tabs.map(t=>'<button class="btn btn-outline btn-sm" style="'+(t.id===activeTab?'background:var(--green);color:#fff;border-color:var(--green)':'')+'" onclick="renderTab(\''+t.id+'\')">'+t.label+'</button>').join('');}
+function renderTab(tab){activeTab=tab;renderPainel();const el=document.getElementById('tab-content');const exps=expMes();if(tab==='extrato'){if(!exps.length){el.innerHTML='<div class="empty">Nenhum gasto este mês.</div>';return;}const mm=state.members.reduce((a,m)=>{a[m.name]=m;return a},{});el.innerHTML='<div class="feed">'+exps.slice(0,40).map(e=>{const mb=mm[e.member]||{bg:'#F1EFE8',color:'#5F5E5A'};const init=e.member.substring(0,2).toUpperCase();const fonte=e.fonte==='extrato'?'<span class="badge b-amber">extrato</span>':'';return'<div class="fi"><div class="fav" style="background:'+mb.bg+';color:'+mb.color+'">'+init+'</div><div class="fb"><div class="ft"><span class="fn">'+e.member+' <span style="font-size:10px;color:var(--text-3)">'+e.hora+'</span></span><span class="fv">'+fmt(e.valor)+'</span></div><div class="fd">'+e.descricao+'</div><div class="fbadges"><span class="badge b-blue">'+e.categoria+'</span>'+(e.subcategoria?'<span class="badge b-green">'+e.subcategoria+'</span>':'')+fonte+'</div></div></div>';}).join('')+'</div>';}else if(tab==='orcamento'){el.innerHTML='<div style="padding:12px 20px 0">'+CATS.map(cat=>{const orc=state.orcamentos[cat]||0,g=getTotCat(cat);const pct=orc>0?Math.min(100,Math.round(g/orc*100)):0;const over=orc>0&&g>orc;const fc=over?'var(--red)':pct>80?'var(--amber)':'var(--green)';return'<div class="card" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:'+CAT_COLORS[cat]+';display:inline-block"></span>'+cat+'</span><span style="font-size:12px;color:var(--text-2)">'+fmt(g)+(orc>0?' / '+fmt(orc):'')+'</span></div>'+(orc>0?'<div class="prog"><div class="prog-fill" style="width:'+pct+'%;background:'+fc+'"></div></div><div style="font-size:11px;color:'+(over?'var(--red)':pct>80?'var(--amber)':'var(--text-3)')+'>">'+(over?'Estourado!':pct+'% usado')+'</div>':'<div style="font-size:11px;color:var(--text-3)">Sem orçamento — configure em ⚙️</div>')+'</div>';}).join('')+'</div>';}else if(tab==='plano'){if(!exps.length){el.innerHTML='<div class="empty">Nenhum gasto ainda.</div>';return;}const cats={};exps.forEach(e=>{if(!cats[e.categoria])cats[e.categoria]={total:0,subs:{}};cats[e.categoria].total+=e.valor;const sub=e.subcategoria||'Geral';cats[e.categoria].subs[sub]=(cats[e.categoria].subs[sub]||0)+e.valor;});const totG=exps.reduce((s,e)=>s+e.valor,0);el.innerHTML='<div style="padding:12px 20px 0"><div class="plan-group" style="margin-bottom:8px"><div class="plan-head" style="font-weight:600">Total geral <span>'+fmt(totG)+'</span></div></div>'+Object.entries(cats).sort((a,b)=>b[1].total-a[1].total).map(([cat,d])=>'<div class="plan-group"><div class="plan-head"><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:'+CAT_COLORS[cat]+';display:inline-block"></span>'+cat+' <span style="font-size:11px;font-weight:400;color:var(--text-3)">'+Math.round(d.total/totG*100)+'%</span></span><span>'+fmt(d.total)+'</span></div>'+Object.entries(d.subs).sort((a,b)=>b[1]-a[1]).map(([sub,val])=>'<div class="plan-row"><span style="color:var(--text-2)">'+sub+'</span><span>'+fmt(val)+'</span></div>').join('')+'</div>').join('')+'</div>';}else if(tab==='relatorio'){if(!exps.length){el.innerHTML='<div class="empty">Nenhum dado ainda.</div>';return;}const total=exps.reduce((s,e)=>s+e.valor,0);const cats={};exps.forEach(e=>{cats[e.categoria]=(cats[e.categoria]||0)+e.valor;});const al=getAlertas();const pp=state.members.map(m=>{const me=exps.filter(e=>e.member===m.name);const mt=me.reduce((s,e)=>s+e.valor,0);if(!mt)return null;const mc={};me.forEach(e=>{mc[e.categoria]=(mc[e.categoria]||0)+e.valor;});return{m,total:mt,cats:mc,count:me.length};}).filter(Boolean).sort((a,b)=>b.total-a.total);el.innerHTML='<div style="padding:12px 20px 0"><div class="card" style="margin-bottom:12px"><div style="font-size:14px;font-weight:600;margin-bottom:10px">📅 '+new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'})+'</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px"><div class="metric" style="border:none;background:var(--bg)"><div class="metric-label">Total gasto</div><div class="metric-value" style="font-size:18px">'+fmt(total)+'</div></div><div class="metric" style="border:none;background:var(--bg)"><div class="metric-label">Lançamentos</div><div class="metric-value" style="font-size:18px">'+exps.length+'</div></div></div></div>'+(al.length?'<div class="alert alert-red" style="margin-bottom:12px">⚠️ Estourou: <strong>'+al.join(', ')+'</strong></div>':'')+pp.map(p=>'<div class="card" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><div class="fav" style="background:'+p.m.bg+';color:'+p.m.color+';width:36px;height:36px">'+p.m.name.substring(0,2).toUpperCase()+'</div><div><div style="font-size:14px;font-weight:500">'+p.m.name+'</div><div style="font-size:11px;color:var(--text-3)">'+p.count+' lançamentos · '+fmt(p.total)+'</div></div></div>'+Object.entries(p.cats).sort((a,b)=>b[1]-a[1]).map(([cat,val])=>'<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-top:1px solid var(--border)"><span style="color:var(--text-2)">'+cat+'</span><span>'+fmt(val)+'</span></div>').join('')+'</div>').join('')+'<div style="font-size:12px;font-weight:600;color:var(--text-3);text-transform:uppercase;margin:12px 0 8px">Por categoria</div><div class="plan-group">'+Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([cat,val])=>'<div class="plan-row"><span style="color:var(--text-2);display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:'+CAT_COLORS[cat]+';display:inline-block"></span>'+cat+'</span><span>'+fmt(val)+' <span style="color:var(--text-3);font-size:11px">'+Math.round(val/total*100)+'%</span></span></div>').join('')+'</div></div>';}}
+function renderConfig(){document.getElementById('members-list').innerHTML=state.members.map((m,i)=>'<div class="member-item"><div class="fav" style="background:'+m.bg+';color:'+m.color+';width:34px;height:34px;font-size:12px">'+m.name.substring(0,2).toUpperCase()+'</div><span style="flex:1;font-size:14px">'+m.name+'</span>'+(state.members.length>1?'<button onclick="removeMember('+i+')" style="background:transparent;border:none;cursor:pointer;color:var(--text-3);font-size:18px;padding:4px">🗑</button>':'')+'</div>').join('');document.getElementById('color-opts').innerHTML=PALETTE.map((p,i)=>'<div class="cdot'+(i===selPalIdx?' sel':'')+'" style="background:'+p.bg+';border-color:'+(i===selPalIdx?p.color:'transparent')+'" onclick="selColor('+i+')"></div>').join('');document.getElementById('orc-config').innerHTML=CATS.map(cat=>'<div class="orc-row"><span style="font-size:13px;display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:'+CAT_COLORS[cat]+';display:inline-block"></span>'+cat+'</span><input type="number" id="orc-'+cat+'" value="'+(state.orcamentos[cat]||'')+'" placeholder="0" min="0" /></div>').join('');const ki=document.getElementById('api-key-input');if(apiKey){ki.value=apiKey;document.getElementById('key-status').textContent='✅ Chave configurada';document.getElementById('key-status').style.color='var(--green)';}}
+function selColor(i){selPalIdx=i;document.querySelectorAll('.cdot').forEach((d,j)=>{d.classList.toggle('sel',j===i);d.style.borderColor=j===i?PALETTE[i].color:'transparent';});}
+function addMember(){const name=document.getElementById('new-name').value.trim();if(!name||state.members.find(m=>m.name.toLowerCase()===name.toLowerCase()))return;state.members.push({name,bg:PALETTE[selPalIdx].bg,color:PALETTE[selPalIdx].color});document.getElementById('new-name').value='';save();renderConfig();}
+function removeMember(i){if(state.members.length<=1)return;state.members.splice(i,1);save();renderConfig();}
+function saveConfig(){CATS.forEach(cat=>{state.orcamentos[cat]=parseFloat(document.getElementById('orc-'+cat).value)||0;});save();go('s-home');}
+load();renderHome();
+<\/script>
+</body>
+</html>`;
+
+  try {
+    const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'gastos-familia.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    btn.textContent = '✅ Arquivo baixado!';
+    btn.style.background = '#0F6E56';
+    status.textContent = 'Agora vá no GitHub → Add file → Upload files → arraste o arquivo → Commit changes';
+    status.style.color = '#1D9E75';
+  } catch(e) {
+    btn.textContent = '❌ Erro ao baixar';
+    btn.disabled = false;
+    status.textContent = e.message;
+  }
+}
+</script>
